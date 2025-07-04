@@ -1,0 +1,15 @@
+image: python3.10-alpine
+
+
+controllo_data:
+  stage: test
+  before_script:
+    - apt update
+    - apt install python3
+
+  script:
+    - python3 controllo_formato_data.py
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      changes:
+        - app/posts/en/*
