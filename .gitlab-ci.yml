@@ -1,5 +1,11 @@
-image: python3.10-alpine
+stages:
+  - test
+  - lint
+  - build
+  - deploy
 
+variables:
+  TAG_IMMAGINE : "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
 
 controllo_data:
   stage: test
@@ -13,3 +19,18 @@ controllo_data:
     - if: '$CI_PIPELINE_SOURCE == "push"'
       changes:
         - app/posts/en/*
+
+dockerizzazione_registry:
+    stage: build
+    image: docker:latest
+    services:
+      - docker:dind
+    before_script:
+      - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+    script:
+      - docker compose build
+      - docker tag sito "$TAG_IMMAGINE"
+      - docker push "$TAG_IMMAGINE"
+    rules:
+       - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
+

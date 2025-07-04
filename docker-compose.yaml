@@ -1,0 +1,29 @@
+services:
+  app:
+    container_name: sito
+    image: sito
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition:
+          service_healthy
+
+  db:
+    image: postgres:14.18-bookworm
+    container_name: database
+    env_file:
+      - database.env
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -d $$POSTGRES_DB -U $$POSTGRES_USER -h $$PGHOST" ]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+
+
+
+
+
+
