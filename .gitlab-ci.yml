@@ -47,7 +47,7 @@ deploy_su_aws:
   script:
     - ssh -i ~/.ssh/chiaveAWS_RSA ubuntu@"$IP_SITO" "
           docker login registry.gitlab.com -u fabiozanic2000 -p "$TOKEN_AWS" &&
-          docker pull registry.gitlab.com/fabiozanic2000/sb-pipeline &&
+          docker pull "$TAG_IMMAGINE" &&
           docker stop flask-app || true &&
           docker rm flask-app || true &&
           docker run -d --name flask-app -p 80:5000 registry.gitlab.com/fabiozanic2000/sb-pipeline
