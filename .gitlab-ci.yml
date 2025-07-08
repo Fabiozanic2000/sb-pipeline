@@ -6,7 +6,7 @@ stages:
 
 variables:
   TAG_IMMAGINE : "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
-  IP_SITO: "16.171.227.13"
+  IP_SITO: "16.170.236.25"
 
 controllo_data:
   stage: test
@@ -37,16 +37,15 @@ dockerizzazione_registry:
 
 deploy_su_aws:
   stage: deploy
-  image: debian:bullseye-slim
+  image: alpine:latest
   before_script:
-    - apt update
-    - apt install openssh-client
+    - apk add openssh-client
     - mkdir ~/.ssh
-    - echo "$CHIAVE_AWS" > ~/.ssh/id_ed25519_aws
-    - chmod 600 ~/.ssh/id_ed25519_aws
+    - echo "$CHIAVE_AWS_RSA" > ~/.ssh/chiaveAWS_RSA
+    - chmod 600 ~/.ssh/chiaveAWS_RSA
     - ssh-keyscan -H "$IP_SITO" >> ~/.ssh/known_hosts
   script:
-    - ssh -i ~/.ssh/id_ed25519_aws ubuntu@"$IP_SITO" "
+    - ssh -i ~/.ssh/chiaveAWS_RSA ubuntu@"$IP_SITO" "
           docker pull registry.gitlab.com/fabiozanic2000/sb-pipeline &&
           docker stop flask-app || true &&
           docker rm flask-app || true &&
