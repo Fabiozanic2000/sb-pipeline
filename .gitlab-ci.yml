@@ -45,7 +45,7 @@ deploy_su_aws:
     - chmod 600 ~/.ssh/id_ed25519_aws
     - ssh-keyscan -H "$IP_SITO" >> ~/.ssh/known_hosts
   script:
-    - ssh -i ~/.ssh/id_rsa ubuntu@"$IP_SITO" "
+    - ssh -i ~/.ssh/id_ed25519_aws ubuntu@"$IP_SITO" "
           docker pull registry.gitlab.com/fabiozanic2000/sb-pipeline&&
           docker stop flask-app || true &&
           docker rm flask-app || true &&
