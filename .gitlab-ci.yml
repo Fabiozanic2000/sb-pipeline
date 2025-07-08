@@ -39,7 +39,8 @@ deploy_su_aws:
   stage: deploy
   image: debian:bullseye-slim
   before_script:
-    - apk add openssh-client
+    - apt update
+    - apt install openssh-client
     - mkdir ~/.ssh
     - echo "$CHIAVE_AWS" > ~/.ssh/id_ed25519_aws
     - chmod 600 ~/.ssh/id_ed25519_aws
