@@ -37,7 +37,7 @@ dockerizzazione_registry:
 
 deploy_su_aws:
   stage: deploy
-  image: alpine:latest
+  image: debian:bullseye-slim
   before_script:
     - apk add openssh-client
     - mkdir ~/.ssh
@@ -46,7 +46,7 @@ deploy_su_aws:
     - ssh-keyscan -H "$IP_SITO" >> ~/.ssh/known_hosts
   script:
     - ssh -i ~/.ssh/id_ed25519_aws ubuntu@"$IP_SITO" "
-          docker pull registry.gitlab.com/fabiozanic2000/sb-pipeline&&
+          docker pull registry.gitlab.com/fabiozanic2000/sb-pipeline &&
           docker stop flask-app || true &&
           docker rm flask-app || true &&
           docker run -d --name flask-app -p 80:5000 registry.gitlab.com/fabiozanic2000/sb-pipeline
