@@ -21,6 +21,19 @@ controllo_data:
       changes:
         - app/posts/en/*
 
+controllo_content_shortcontent:
+  stage: test
+  before_script:
+    - apt update
+    - apt install python3
+
+  script:
+    - python3 controllo_lunghezza_content.py
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      changes:
+        - app/posts/en/*
+
 dockerizzazione_registry:
     stage: build
     image: docker:latest
