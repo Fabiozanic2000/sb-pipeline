@@ -8,6 +8,18 @@ variables:
   TAG_IMMAGINE : "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
   IP_SITO: "16.170.236.25"
 
+controllo_presenza_tag:
+  stage: test
+  before_script:
+    - apt update
+    - apt install python3
+  script:
+    - python3 controllo_tutti_campi.py
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      changes:
+        - app/posts/en/*
+
 controllo_data:
   stage: test
   before_script:
