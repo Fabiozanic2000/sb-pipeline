@@ -11,7 +11,7 @@ def controllo_formato(testo):
         return False
 
 
-for file in os.listdir('app/posts/en/'):
+for file in os.listdir(cartella_dei_file):
     percorso_file = os.path.join(cartella_dei_file, file)
     with open (percorso_file, 'r') as f:
         for riga in f:
