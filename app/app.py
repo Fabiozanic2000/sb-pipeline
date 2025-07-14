@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+import os
 
 import markdown
 import sys
@@ -14,7 +15,9 @@ from flask_migrate import Migrate
 app = Flask(__name__)
 freezer = Freezer(app)
 
-app.config['SQLALCHEMY_DATABASE_URI'] = "postgresql://flask:passwordhere@172.17.0.2:5432/blog"
+app.config['SQLALCHEMY_DATABASE_URI'] =  os.environ.get('URL_DATABASE')
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['SECRET_KEY'] = "$SECRET_KEY"
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
