@@ -6,7 +6,7 @@ stages:
 
 variables:
   TAG_IMMAGINE : "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
-  IP_SITO: "13.48.56.228"
+  IP_SITO: "51.20.31.196"
 
 controllo_presenza_tag:
   stage: test
