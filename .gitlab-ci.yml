@@ -81,11 +81,10 @@ deploy_su_aws:
     - chmod 600 ~/.ssh/chiaveAWS_RSA
     - ssh-keyscan -H "$IP_SITO" >> ~/.ssh/known_hosts
   script:
-    - ssh -i ~/.ssh/chiaveAWS_RSA ubuntu@"$IP_SITO" "
-          docker login registry.gitlab.com -u fabiozanic2000 -p "$TOKEN_AWS" &&
-          docker pull "$TAG_IMMAGINE" &&
-          docker-compose up -d --remove-orphans"
-          "
+    - ssh -i ~/.ssh/chiaveAWS_RSA ubuntu@"$IP_SITO"
+    - docker login registry.gitlab.com -u fabiozanic2000 -p "$TOKEN_AWS" &&
+      docker pull "$TAG_IMMAGINE" &&
+      docker-compose up -d --remove-orphans
   only:
     - main
 
