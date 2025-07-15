@@ -81,7 +81,7 @@ deploy_su_aws:
     - chmod 600 ~/.ssh/chiaveAWS_RSA
     - ssh-keyscan -H "$IP_SITO" >> ~/.ssh/known_hosts
   script:
-    - echo "TAG_IMMAGINE=$TAG_IMMAGINE" > tag.env
+    - echo "TAG_IMMAGINE=$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" > tag.env
     - scp -i ~/.ssh/chiaveAWS_RSA tag.env ubuntu@"$IP_SITO":~/tag.env
     - scp -i ~/.ssh/chiaveAWS_RSA database.env ubuntu@"$IP_SITO":~/database.env
     - scp -i ~/.ssh/chiaveAWS_RSA docker-compose-deploy.yaml ubuntu@"$IP_SITO":~/docker-compose-deploy.yaml
