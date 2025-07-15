@@ -82,9 +82,9 @@ deploy_su_aws:
     - ssh-keyscan -H "$IP_SITO" >> ~/.ssh/known_hosts
   script:
     - echo "TAG_IMMAGINE=$TAG_IMMAGINE" > tag.env
-    - scp -i ~/.ssh/chiaveAWS_RSA docker-compose-deploy.yaml ubuntu@"$IP_SITO":~/docker-compose-deploy.yaml
     - scp -i ~/.ssh/chiaveAWS_RSA tag.env ubuntu@"$IP_SITO":~/tag.env
     - scp -i ~/.ssh/chiaveAWS_RSA database.env ubuntu@"$IP_SITO":~/database.env
+    - scp -i ~/.ssh/chiaveAWS_RSA docker-compose-deploy.yaml ubuntu@"$IP_SITO":~/docker-compose-deploy.yaml
     - ssh -i ~/.ssh/chiaveAWS_RSA ubuntu@"$IP_SITO" "docker login registry.gitlab.com -u fabiozanic2000 -p \"$TOKEN_AWS\" &&
       docker pull \"$TAG_IMMAGINE\" &&
       docker-compose -f docker-compose-deploy.yaml up -d --remove-orphans"

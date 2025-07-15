@@ -1,12 +1,12 @@
 services:
   app:
     container_name: sito
-    image: ${TAG_IMMAGINE}
     ports:
       - "80:5000"
     env_file:
       - database.env
       - tag.env
+    image: ${TAG_IMMAGINE}
     depends_on:
       db:
         condition:
