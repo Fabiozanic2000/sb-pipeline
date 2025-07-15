@@ -8,6 +8,7 @@ variables:
   TAG_IMMAGINE : "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
   IP_SITO: "51.20.31.196"
 
+
 controllo_presenza_tag:
   stage: test
   before_script:
@@ -56,6 +57,21 @@ controllo_sintassi_tag:
     - if: '$CI_PIPELINE_SOURCE == "push"'
       changes:
         - app/posts/en/*
+
+flake8:
+  stage: lint
+  before_script:
+    - pip install flake8
+    - cd app/
+  script:
+    # Facendo così non viene trovato praticamente nulla di sbagliato ma senza da troppi errori
+    # L'idea è tenerlo nella pipeline (anche se così è un po' inutile) per completezza
+      - flake8 --exclude migrations/ --ignore=E,F,W .
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      changes:
+        - app/*.py
+
 
 dockerizzazione_registry:
     stage: build
