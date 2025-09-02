@@ -75,13 +75,13 @@ flake8:
 
 dockerizzazione_registry:
     stage: build
-    image: docker:latest
+    image: docker/compose:1.29.2
     services:
       - docker:dind
     before_script:
       - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
     script:
-      - docker compose build
+      - docker-compose build
       - docker tag sito "$TAG_IMMAGINE"
       - docker push "$TAG_IMMAGINE"
     rules:
