@@ -59,6 +59,7 @@ controllo_sintassi_tag:
 
 flake8:
   stage: lint
+  image: python:3.11-slim
   before_script:
     - pip install flake8
     - cd app/
