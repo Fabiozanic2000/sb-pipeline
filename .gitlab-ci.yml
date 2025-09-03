@@ -21,13 +21,25 @@ controllo_presenza_tag:
       changes:
         - app/posts/en/*
 
-controllo_data:
+controllo_formato_data:
   stage: test
   before_script:
     - apt update
     - apt install python3
   script:
     - python3 controllo_formato_data.py
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      changes:
+        - app/posts/en/*
+
+controllo_data_febbraio:
+  stage: test
+  before_script:
+    - apt update
+    - apt install python3
+  script:
+    - python3 controllo_correttezza_febbraio.py
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push"'
       changes:
@@ -62,7 +74,6 @@ flake8:
   image: python:3.11-slim
   before_script:
     - pip install flake8
-    - cd app/
   script:
     # Facendo così non viene trovato praticamente nulla di sbagliato ma senza da troppi errori
     # L'idea è tenerlo nella pipeline (anche se così è un po' inutile) per completezza
