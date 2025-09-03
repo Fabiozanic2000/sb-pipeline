@@ -4,16 +4,17 @@ cartella_dei_file = 'app/posts/en/'
 
 def controllo_correttezza(data):
     anno = int(data[-4:])
-    mese_se_febbraio=data[:8]
-    giorno_se_febbraio=data[9:11]
-    if mese_se_febbraio != "February":
-        return True
+    mese = data.split(' ')[0]
+    giorno=data[len(mese)+1:len(mese)+3]
     if anno % 4 == 0 and (anno % 100 != 0 or anno % 400 == 0): #Se l'anno è bisestile
-        if giorno_se_febbraio == "30" or giorno_se_febbraio == "31":
+        if mese == "February" and (giorno == "30" or giorno == "31"):
             return False
     else: #Se non è bisestile
-        if giorno_se_febbraio == "29" or giorno_se_febbraio == "30" or giorno_se_febbraio == "31":
+        if mese == "February" and (giorno== "29" or giorno == "30" or giorno == "31"):
             return False
+
+    if mese in ["April", "June", "September", "November"] and giorno == "31":
+        return False
     return True
 
 

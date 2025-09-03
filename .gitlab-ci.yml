@@ -33,13 +33,13 @@ controllo_formato_data:
       changes:
         - app/posts/en/*
 
-controllo_data_febbraio:
+controllo_correttezza_data:
   stage: test
   before_script:
     - apt update
     - apt install python3
   script:
-    - python3 controllo_correttezza_febbraio.py
+    - python3 controllo_correttezza_data.py
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push"'
       changes:
