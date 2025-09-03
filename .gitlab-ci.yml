@@ -114,7 +114,8 @@ deploy_su_aws:
     - scp -i ~/.ssh/chiaveAWS_RSA docker-compose-deploy.yaml ubuntu@"$IP_SITO":~/docker-compose-deploy.yaml
     - ssh -i ~/.ssh/chiaveAWS_RSA ubuntu@"$IP_SITO" "docker-compose -f docker-compose-deploy.yaml down --remove-orphans"
     - ssh -i ~/.ssh/chiaveAWS_RSA ubuntu@"$IP_SITO" "docker system prune -a -f"
-    - ssh -i ~/.ssh/chiaveAWS_RSA ubuntu@"$IP_SITO" "export $(cat tag.env | xargs) && docker login registry.gitlab.com -u fabiozanic2000 -p \"$TOKEN_AWS\" &&
+    - ssh -i ~/.ssh/chiaveAWS_RSA ubuntu@"$IP_SITO" "export $(cat tag.env | xargs) && 
+      docker login registry.gitlab.com -u fabiozanic2000 -p \"$TOKEN_AWS\" &&
       docker pull \"$TAG_IMMAGINE\" &&
       docker-compose -f docker-compose-deploy.yaml up -d --remove-orphans"
   only:
